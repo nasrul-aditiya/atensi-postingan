@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Laporan Atensi Pimpinan</title>
+    <link rel="stylesheet" href="sweetalert2.min.css" />
+    <script src="sweetalert2.min.js"></script>
+  </head>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    input[type="date"],
+    select,
+    input[type="text"],
+    textarea {
+      width: 100%;
+      max-width: 500px;
+      padding: 8px 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    textarea {
+      max-width: 100%;
+      resize: vertical;
+    }
+
+    fieldset {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 15px;
+      background-color: #ffffff;
+    }
+
+    legend {
+      padding: 0 10px;
+      font-weight: bold;
+      color: #34495e;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 6px;
+      transform: scale(1.05);
+    }
+
+    button {
+      padding: 10px 16px;
+      font-size: 14px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button[onclick="buatLaporan()"] {
+      background-color: #2ecc71;
+      color: #fff;
+    }
+
+    button[onclick="copyLaporan()"] {
+      background-color: #3498db;
+      color: #fff;
+    }
+
+    hr {
+      margin: 30px 0;
+      border: none;
+      border-top: 1px solid #ccc;
+    }
+
+    #postingContainer fieldset {
+      margin-bottom: 20px;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+  </style>
+
+  <body>
+    <h3>Form Laporan Atensi Pimpinan</h3>
+
+    <label>Tanggal Kegiatan</label><br />
+    <input type="date" id="tanggal" /><br /><br />
+
+    <label>Jumlah Postingan</label><br />
+    <select id="jumlah" onchange="buatInputPostingan()">
+      <option value="1">1 Postingan</option>
+      <option value="2">2 Postingan</option>
+      <option value="3">3 Postingan</option>
+      <option value="4">4 Postingan</option>
+    </select>
+    <br /><br />
+
+    <div id="postingContainer"></div>
+
+    <button onclick="buatLaporan()">Buat Laporan</button>
+
+    <hr />
+
+    <h3>Output Laporan (Teks)</h3>
+
+    <button onclick="copyLaporan()">📋 Copy Laporan</button><br /><br />
+
+    <textarea id="hasil" rows="25" style="width: 100%"></textarea>
+
+    <script src="script.js"></script>
+  </body>
+</html>
